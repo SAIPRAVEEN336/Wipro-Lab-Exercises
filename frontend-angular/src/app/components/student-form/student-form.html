@@ -1,0 +1,38 @@
+<section class="registration-form">
+  <h2>{{ mode() === 'edit' ? 'Edit Student' : 'Student Registration Form' }}</h2>
+  @if (message()) {
+    <div class="alert" [class.alert-error]="message().startsWith('Error')" [class.alert-success]="!message().startsWith('Error')">
+      {{ message() }}
+    </div>
+  }
+  <form class="form" (submit)="onSubmit($event)">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" name="name" [value]="student().name" (input)="setField('name', $any($event.target).value)" placeholder="Enter full name" />
+      @if (errors()['name']) { <span class="error">{{ errors()['name'] }}</span> }
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" [value]="student().email" (input)="setField('email', $any($event.target).value)" placeholder="Enter email address" />
+      @if (errors()['email']) { <span class="error">{{ errors()['email'] }}</span> }
+    </div>
+    <div class="form-group">
+      <label>Age</label>
+      <input type="number" name="age" [value]="student().age" (input)="setField('age', $any($event.target).value)" placeholder="Enter age" />
+      @if (errors()['age']) { <span class="error">{{ errors()['age'] }}</span> }
+    </div>
+    <div class="form-group">
+      <label>Course</label>
+      <input type="text" name="course" [value]="student().course" (input)="setField('course', $any($event.target).value)" placeholder="Enter course" />
+      @if (errors()['course']) { <span class="error">{{ errors()['course'] }}</span> }
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-submit" [disabled]="submitting()">
+        {{ submitting() ? 'Saving...' : (mode() === 'edit' ? 'Update Student' : 'Register Student') }}
+      </button>
+      @if (mode() === 'edit') {
+        <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+      }
+    </div>
+  </form>
+</section>

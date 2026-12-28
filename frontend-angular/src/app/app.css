@@ -1,0 +1,15 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  min-height: 60vh;
+  box-sizing: border-box;
+}
+
+app-header {
+  display: block;
+}
+
+app-footer {
+  display: block;
+}

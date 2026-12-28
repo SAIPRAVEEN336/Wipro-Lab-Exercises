@@ -1,0 +1,40 @@
+<section class="student-list">
+  <h2>Student List</h2>
+  @if (loading()) {
+    <p>Loading students...</p>
+  } @else if (students().length === 0) {
+    <p class="empty">No students found. Add a new student using the registration form.</p>
+  } @else {
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Course</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students(); track trackById) {
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.course }}</td>
+            <td>
+              <button class="btn btn-edit" (click)="onEdit(student.id!)">
+                Edit
+              </button>
+              <button class="btn btn-delete" (click)="onDelete(student.id!)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
